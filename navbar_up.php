@@ -278,7 +278,7 @@ if ($check_modal!=1){
             <li><a class="dropdown-item" href="#">Reportistica consuntivazione &raquo; </a>
             <ul class="submenu dropdown-menu">
               <li><a class="dropdown-item" href="./statistiche_cons_raccolta.php">Statistiche raccolta</a></li>
-
+              <li><a class="dropdown-item" href="./statistiche_cons_spazzamento.php">Statistiche igiene</a></li>
               <li><a class="dropdown-item" href="./consuntivazione_ekovision.php">Report consuntivazione Ekovision</a></li>
               <!--li><a class="dropdown-item" href="./report_indicatori_arera.php">Report indicatori ARERA (uso interno)</a></li-->
               

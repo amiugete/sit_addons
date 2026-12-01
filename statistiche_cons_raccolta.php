@@ -209,7 +209,7 @@ if ((int)$id_role_SIT === 0) {
                         type="button"
                         id="btn_excel"
                         class="btn btn-success"
-                        onclick="esportaExcel()"
+                        onclick="esportaExcel('R')"
                         disabled
                     >
                         <i class="bi bi-file-earmark-excel"></i>
@@ -238,7 +238,7 @@ if ((int)$id_role_SIT === 0) {
                 <div class="card-body">
 
                     <div class="dashboard-kpi-title">
-                        Servizi analizzati
+                        Servizi analizzati 
                     </div>
 
                     <div
@@ -250,7 +250,7 @@ if ((int)$id_role_SIT === 0) {
                     </div>
 
                     <div class="dashboard-kpi-subtitle">
-                        Totale servizi nel periodo
+                        Numero componenti da svuotare nel periodo
                     </div>
 
                 </div>
@@ -278,7 +278,7 @@ if ((int)$id_role_SIT === 0) {
                     </div>
 
                     <div class="dashboard-kpi-subtitle">
-                        Totale disservizi
+                        Numero componenti <b>non svuotate</b> nel periodo
                     </div>
 
                 </div>
@@ -380,7 +380,7 @@ if ((int)$id_role_SIT === 0) {
             <h5>Distribuzione delle causali mese per mese</h5>
              <button type="button"
                 class="btn btn-sm btn-outline-secondary"
-                onclick="esportaGrafico('chart_disservizi_mese', 'distribuzione_causali_mensile')"
+                onclick="esportaGrafico('chart_causali_mese', 'distribuzione_causali_mensile')"
                 title="Esporta grafico PNG">
             <i class="bi bi-download"></i>
         </button>
@@ -405,7 +405,7 @@ if ((int)$id_role_SIT === 0) {
             <h5>Andamento normalizzato dei disservizi per giorno della settimana</h5>
              <button type="button"
                 class="btn btn-sm btn-outline-secondary"
-                onclick="esportaGrafico('chart_disservizi_mese', 'disservizi_per_giorno_settimana')"
+                onclick="esportaGrafico('chart_dow', 'disservizi_per_giorno_settimana')"
                 title="Esporta grafico PNG">
             <i class="bi bi-download"></i>
         </button>
@@ -429,7 +429,7 @@ if ((int)$id_role_SIT === 0) {
             <h5>Distribuzione causali per giorno della settimana</h5>
              <button type="button"
                 class="btn btn-sm btn-outline-secondary"
-                onclick="esportaGrafico('chart_disservizi_mese', 'distribuzio_casuali_giorno_settimana')"
+                onclick="esportaGrafico('chart_heatmap', 'distribuzio_casuali_giorno_settimana')"
                 title="Esporta grafico PNG">
             <i class="bi bi-download"></i>
         </button>
@@ -450,6 +450,7 @@ if ((int)$id_role_SIT === 0) {
 
 <?php require_once './includes/footer.php'; ?>
 <script src="./node_modules/echarts/dist/echarts.min.js"></script>
+<script src="./js/statistiche_common.js"></script>
 <script src="./js/statistiche_raccolta.js"></script>
 </body>
 </html>
