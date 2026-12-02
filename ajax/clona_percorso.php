@@ -4,15 +4,30 @@ require_once '../session.php';
 
 require_once '../conn_ok.php';
 
-$query_clona = "
-select id_percorso,
-       cod_percorso,
-       descrizione,
-       stagionalita
-from elem.percorsi
-where id_categoria_uso in (3,6)
-  and id_servizio = $1
-order by descrizione";
+$query_clona = "SELECT
+    p.id_percorso,
+    p.cod_percorso,
+    p.descrizione,
+    p.stagionalita
+FROM elem.percorsi p
+JOIN elem.servizi s ON s.id_servizio = p.id_servizio
+WHERE p.id_categoria_uso IN (3,6)
+AND (
+       (
+           (SELECT riempimento
+            FROM elem.servizi
+            WHERE id_servizio = $1) = 0
+           AND s.riempimento = 0
+       )
+    OR (
+           (SELECT riempimento
+            FROM elem.servizi
+            WHERE id_servizio = $1) <> 0
+           AND s.id_servizio = $1
+       )
+)
+ORDER BY p.descrizione;
+";
 
 $result = pg_prepare($conn_sit, "query_clona_ajax", $query_clona);
 $result = pg_execute($conn_sit, "query_clona_ajax", array($_POST['id_servizio_sit']));
