@@ -115,6 +115,10 @@ if ($check_freq==1){
   echo "Modifico la frequenza";
   $freq = $_POST['freq'];
 
+  //echo "freq binaria ".$frequenza_binaria;
+
+  //exit();
+
   $query4="select cod_frequenza as freq_sit,
   freq_binaria as freq_uo,
   descrizione_long 
@@ -136,6 +140,23 @@ if ($check_freq==1){
     $freq_uo=$r4['freq_uo'];
     $descrizione_long = $r4['descrizione_long'];
   }
+  if ($freq_sit==''){
+    echo $frequenza_binaria;
+    echo '<br>Bisogna aggiungere una nuova frequenza su SIT';
+    echo '<br> IStruzioni:';
+    echo `
+    <ul>
+      <li>andare sui percorsi del SIT (no funzionalità avanzate)</li>
+      <li>nella colonna categoria filtrare fra quelli in progetto</li>
+      <li>selezionare il percorso con codice = <i>test_freq</i> e descrizione <i>TEST x frequenza</i>
+      impostare la frequenza che si vuole creare e salvare</li>
+      <li>a quel punto entro 5 minuti dovrebbe arrivare una mail generata dallo script frequenze.py con le istruzioni per aggiornare Ekovision e la UO 
+        e qua sulle funzionalità avanzate dovrebbe esssere possibile creare tranquillamente il percorso</li>
+    </ul>
+
+  Poi con calma sarebbe da sistemare qua sopra e creare la frequenza in automatico replicando quanto fatto dallo script frequenze.py .. `;
+    exit();
+  }
 } else {
   echo "NON Modifico la frequenza";
   $freq_uo = $_POST['freq_uo'];
@@ -145,9 +166,9 @@ if ($check_freq==1){
 
 
 
-echo $freq_uo."<br>";
-echo $freq_sit."<br>";
-echo $freq_sit_old."<br>";
+echo "freq uo ".$freq_uo."<br>";
+echo "freq sit ".$freq_sit."<br>";
+echo "freq sit old ".$freq_sit_old."<br>";
 
 
 $freq_sett = $_POST['freq_sett'];
